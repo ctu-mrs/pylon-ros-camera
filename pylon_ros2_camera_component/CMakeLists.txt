@@ -175,8 +175,19 @@ target_link_libraries(${PROJECT_NAME}
 	${PYLON_ROS2_CAMERA_LIBRARIES}
 )
 
-ament_target_dependencies(${PROJECT_NAME}
-	${PYLON_ROS2_CAMERA_DEPENDENCIES}
+target_link_libraries(${PROJECT_NAME}
+	${pylon_ros2_camera_interfaces_TARGETS}
+	rclcpp::rclcpp
+	rclcpp_action::rclcpp_action
+	rclcpp_components::component
+	rcutils::rcutils
+	${sensor_msgs_TARGETS}
+	cv_bridge::cv_bridge
+	pcl_ros::pcl_ros_tf
+	camera_info_manager::camera_info_manager
+	image_geometry::image_geometry
+	image_transport::image_transport
+	diagnostic_updater::diagnostic_updater
 )
 
 rclcpp_components_register_nodes(${PROJECT_NAME} "pylon_ros2_camera::PylonROS2CameraNode")

@@ -93,8 +93,16 @@ add_executable(${PROJECT_NAME}
 	${CMAKE_CURRENT_SOURCE_DIR}/src/${PROJECT_NAME}.cpp
 )
 
-ament_target_dependencies(${PROJECT_NAME}
-	${CAMERA_WRAPPER_DEPENDENCIES}
+target_link_libraries(${PROJECT_NAME}
+	rclcpp::rclcpp
+	rclcpp_components::component
+	rcutils::rcutils
+	${pylon_ros2_camera_component_LIBRARIES}
+	cv_bridge::cv_bridge
+	image_geometry::image_geometry
+)
+target_include_directories(${PROJECT_NAME} PRIVATE
+	${pylon_ros2_camera_component_INCLUDE_DIRS}
 )
 
 ### test
@@ -106,8 +114,16 @@ add_library(action_client_test_grab_images SHARED
 target_compile_definitions(action_client_test_grab_images
   PRIVATE "TEST_GRAB_IMAGES_ACTION_CLIENT_BUILDING_DLL")
 
-ament_target_dependencies(action_client_test_grab_images
-  ${CAMERA_WRAPPER_DEPENDENCIES}
+target_link_libraries(action_client_test_grab_images
+	rclcpp::rclcpp
+	rclcpp_components::component
+	rcutils::rcutils
+	${pylon_ros2_camera_component_LIBRARIES}
+	cv_bridge::cv_bridge
+	image_geometry::image_geometry
+)
+target_include_directories(action_client_test_grab_images PRIVATE
+	${pylon_ros2_camera_component_INCLUDE_DIRS}
 )
 
 rclcpp_components_register_node(action_client_test_grab_images
@@ -122,8 +138,16 @@ add_library(action_client_test_grab_blaze_data SHARED
 target_compile_definitions(action_client_test_grab_blaze_data
   PRIVATE "TEST_GRAB_BLAZE_DATA_ACTION_CLIENT_BUILDING_DLL")
 
-ament_target_dependencies(action_client_test_grab_blaze_data
-  ${CAMERA_WRAPPER_DEPENDENCIES}
+target_link_libraries(action_client_test_grab_blaze_data
+	rclcpp::rclcpp
+	rclcpp_components::component
+	rcutils::rcutils
+	${pylon_ros2_camera_component_LIBRARIES}
+	cv_bridge::cv_bridge
+	image_geometry::image_geometry
+)
+target_include_directories(action_client_test_grab_blaze_data PRIVATE
+	${pylon_ros2_camera_component_INCLUDE_DIRS}
 )
 
 rclcpp_components_register_node(action_client_test_grab_blaze_data
