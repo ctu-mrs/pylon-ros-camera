@@ -44,6 +44,10 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(rcutils REQUIRED)
+# Ubuntu 26.04's VTK links VTK::jsoncpp to JsonCpp::JsonCpp without defining it, load jsoncpp's
+# own CMake config (which defines JsonCpp::JsonCpp) before PCL pulls in VTK
+find_package(jsoncpp QUIET)
+
 set(_pylon_ros2_camera_wrapper_had_flann_root FALSE)
 set(_pylon_ros2_camera_wrapper_had_flann_root_cache FALSE)
 if(DEFINED FLANN_ROOT)
