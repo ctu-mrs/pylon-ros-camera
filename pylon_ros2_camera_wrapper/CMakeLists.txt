@@ -84,6 +84,15 @@ set(CAMERA_WRAPPER_DEPENDENCIES
 	image_geometry
 )
 
+set(CAMERA_WRAPPER_TARGETS
+	rclcpp::rclcpp
+	rclcpp_components::component
+	rcutils::rcutils
+	${pylon_ros2_camera_component_LIBRARIES}
+	cv_bridge::cv_bridge
+	image_geometry::image_geometry
+)
+
 # we need to add these two checks to use the correct headers
 if(cv_bridge_VERSION VERSION_GREATER_EQUAL 3.3.0)
     add_compile_definitions(cv_bridge_HPP)
@@ -98,12 +107,7 @@ add_executable(${PROJECT_NAME}
 )
 
 target_link_libraries(${PROJECT_NAME}
-	rclcpp::rclcpp
-	rclcpp_components::component
-	rcutils::rcutils
-	${pylon_ros2_camera_component_LIBRARIES}
-	cv_bridge::cv_bridge
-	image_geometry::image_geometry
+	${CAMERA_WRAPPER_TARGETS}
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
 	${pylon_ros2_camera_component_INCLUDE_DIRS}
@@ -119,12 +123,7 @@ target_compile_definitions(action_client_test_grab_images
   PRIVATE "TEST_GRAB_IMAGES_ACTION_CLIENT_BUILDING_DLL")
 
 target_link_libraries(action_client_test_grab_images
-	rclcpp::rclcpp
-	rclcpp_components::component
-	rcutils::rcutils
-	${pylon_ros2_camera_component_LIBRARIES}
-	cv_bridge::cv_bridge
-	image_geometry::image_geometry
+	${CAMERA_WRAPPER_TARGETS}
 )
 target_include_directories(action_client_test_grab_images PRIVATE
 	${pylon_ros2_camera_component_INCLUDE_DIRS}
@@ -143,12 +142,7 @@ target_compile_definitions(action_client_test_grab_blaze_data
   PRIVATE "TEST_GRAB_BLAZE_DATA_ACTION_CLIENT_BUILDING_DLL")
 
 target_link_libraries(action_client_test_grab_blaze_data
-	rclcpp::rclcpp
-	rclcpp_components::component
-	rcutils::rcutils
-	${pylon_ros2_camera_component_LIBRARIES}
-	cv_bridge::cv_bridge
-	image_geometry::image_geometry
+	${CAMERA_WRAPPER_TARGETS}
 )
 target_include_directories(action_client_test_grab_blaze_data PRIVATE
 	${pylon_ros2_camera_component_INCLUDE_DIRS}
